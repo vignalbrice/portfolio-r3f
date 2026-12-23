@@ -1,18 +1,20 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/host-grotesk";
 import "./globals.css";
-import { site } from "@/content";
+import Link from "next/link";
+import { plans, site } from "@/content";
+import { services } from "@/services";
 
-const title = "VignalDevIT, création de sites, boutiques et applications";
+const title = "Développeur web freelance en Île-de-France | VignalDevIT";
 const description =
-  "Développeur indépendant en Île-de-France. Site vitrine dès 390 €, boutique en ligne dès 690 €, application mobile. Prix affichés et devis gratuit.";
+  `Création de site vitrine dès ${plans[0].price}, boutique en ligne dès ${plans[1].price} et application mobile. Un développeur freelance, des prix affichés, un devis gratuit.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  alternates: { canonical: "/" },
   title: { default: title, template: "%s | VignalDevIT" },
   description,
   openGraph: { title, description, url: "/", siteName: site.name, locale: "fr_FR", type: "website" },
+  ...(site.googleVerification && { verification: { google: site.googleVerification } }),
   twitter: { card: "summary_large_image" },
 };
 
@@ -25,6 +27,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#contenu">Aller au contenu</a>
         {children}
         <footer className="footer">
+          <nav className="wrap footer-links" aria-label="Services">
+            {services.map((r) => <Link key={r.slug} href={`/${r.slug}`}>{r.label}</Link>)}
+          </nav>
           <div className="wrap">
             <span>
               {site.name}, {site.owner}, entrepreneur individuel. SIREN {site.siren}

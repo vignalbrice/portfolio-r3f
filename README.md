@@ -11,9 +11,16 @@ Site de prestations, en Next.js. Il remplace bricevignal.com.
 ## Modifier le contenu
 
 Tarifs, projets et coordonnées : `content.ts`.
-Les prix de `description` dans `app/layout.tsx` (texte affiché par Google) sont à changer en même temps.
+Les prix se mettent à jour partout, y compris dans les textes affichés par Google.
 
 Captures de projets : déposer l'image dans `public/projets/`, puis ajouter `image: "/projets/nom.jpg"` au projet.
+
+## Référencement
+
+Pages de services : `services.ts`. Ajouter une entrée crée la page, le lien en pied de page et la ligne du sitemap.
+Penser à changer `updated` quand le contenu d'une page change vraiment.
+
+Search Console : coller le code de validation dans `googleVerification` (`content.ts`), puis envoyer `/sitemap.xml`.
 
 ## Avant la mise en ligne
 

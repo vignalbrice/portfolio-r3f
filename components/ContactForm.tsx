@@ -6,9 +6,9 @@ import { QUOTE_EVENT } from "./QuoteLink";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-export function ContactForm() {
+export function ContactForm({ project: initial = projectTypes[0] }: { project?: string }) {
   const [status, setStatus] = useState<Status>("idle");
-  const [project, setProject] = useState(projectTypes[0]);
+  const [project, setProject] = useState(initial);
   const result = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
