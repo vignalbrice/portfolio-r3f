@@ -1,32 +1,22 @@
 import Image from "next/image";
-import { ContactForm } from "@/components/ContactForm";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Contact } from "@/components/Contact";
 import { Header } from "@/components/Header";
+import { JsonLd } from "@/components/JsonLd";
+import { Projects } from "@/components/Projects";
 import { QuoteLink } from "@/components/QuoteLink";
 import { Waves } from "@/components/Waves";
 import { extras, plans, projects, site } from "@/content";
+import { businessJsonLd } from "@/seo";
+import { services } from "@/services";
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: site.name,
-  url: site.url,
-  founder: { "@type": "Person", name: site.owner },
-  areaServed: "FR",
-  makesOffer: plans.map((p) => ({
-    "@type": "Offer",
-    itemOffered: { "@type": "Service", name: p.name },
-    priceSpecification: {
-      "@type": "PriceSpecification",
-      minPrice: Number(p.price.replace(/\D/g, "")),
-      priceCurrency: "EUR",
-    },
-  })),
-};
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={businessJsonLd} />
       <div className="hero">
         <Waves />
         <Header />
@@ -51,7 +41,7 @@ export default function Home() {
           <div className="grid-lines">
             <div className="service-main">
               <div>
-                <h3>Sites internet</h3>
+                <h3><Link href="/creation-site-vitrine">Sites internet</Link></h3>
                 <p>Site vitrine, page de lancement ou refonte. Pensé pour le mobile, rapide, et prêt pour Google.</p>
               </div>
               <svg viewBox="0 0 420 230" aria-hidden="true">
@@ -68,15 +58,15 @@ export default function Home() {
             </div>
             <div className="thirds">
               <div className="dark">
-                <h3>Boutiques en ligne</h3>
+                <h3><Link href="/creation-boutique-en-ligne">Boutiques en ligne</Link></h3>
                 <p>Shopify ou WordPress. Produits, paiement et livraison réglés, puis une prise en main avec vous.</p>
               </div>
               <div>
-                <h3>Applications mobiles</h3>
+                <h3><Link href="/developpement-application-mobile">Applications mobiles</Link></h3>
                 <p>iPhone et Android avec un seul code, jusqu'à la publication sur les stores.</p>
               </div>
               <div>
-                <h3>Outils de vente</h3>
+                <h3><Link href="/tunnel-de-vente-diagnostic">Outils de vente</Link></h3>
                 <p>Tunnel de vente, diagnostic guidé ou configurateur de produit, ajoutés à votre site.</p>
               </div>
             </div>
@@ -85,21 +75,7 @@ export default function Home() {
 
         <section id="projets" className="wrap">
           <h2>Des projets concrets,<br /><span>pour de vrais clients.</span></h2>
-          <div className="projects">
-            {projects.map((p) => (
-              <article key={p.name}>
-                <div className="shot" style={{ background: p.bg, color: p.fg }}>
-                  {p.image ? (
-                    <Image src={p.image} alt={`Capture du projet ${p.name}`} fill sizes="(max-width: 700px) 100vw, 580px" />
-                  ) : (
-                    <span aria-hidden="true">{p.name}</span>
-                  )}
-                </div>
-                <h3>{p.url ? <a href={p.url} target="_blank" rel="noopener">{p.name}</a> : p.name}</h3>
-                <p>{p.text}</p>
-              </article>
-            ))}
-          </div>
+          <Projects items={projects} />
         </section>
 
         <section id="tarifs" className="wrap">
@@ -135,15 +111,16 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="contact" className="wrap">
-          <div className="contact">
-            <div>
-              <h2>Une idée de projet ?<br /><span>Racontez-la-moi.</span></h2>
-              {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
-            </div>
-            <ContactForm />
-          </div>
+        <section className="wrap split">
+          <h2>Chaque service<br /><span>en détail.</span></h2>
+          <ul className="links">
+            {services.map((r) => (
+              <li key={r.slug}><Link href={`/${r.slug}`}>{r.label}</Link></li>
+            ))}
+          </ul>
         </section>
+
+        <Contact />
       </main>
     </>
   );

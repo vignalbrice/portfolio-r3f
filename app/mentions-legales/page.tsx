@@ -4,6 +4,7 @@ import { site } from "@/content";
 
 export const metadata: Metadata = {
   title: "Mentions légales et confidentialité",
+  description: "Éditeur, hébergeur et protection des données du site VignalDevIT.",
   alternates: { canonical: "/mentions-legales" },
 };
 

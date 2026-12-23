@@ -8,6 +8,10 @@ export const site = {
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
   // Formulaire Formspree qui reçoit les demandes (le même que sur l'ancien site).
   formUrl: "https://formspree.io/f/xknlojnw",
+  // Profils publics, signalés à Google comme appartenant à la même personne.
+  profiles: ["https://github.com/vignalbrice", "https://www.malt.fr/profile/bricevignal", "https://www.fiverr.com/bricevignal"],
+  // Code de validation Google Search Console (méthode « balise HTML »), si besoin.
+  googleVerification: "",
   siren: "899 224 950",
   siret: "899 224 950 00027",
   activity: "Programmation informatique (code APE 6201Z)",
